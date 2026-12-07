@@ -1,19 +1,19 @@
 """One Line, No Mercy: Roast Your Codebase — entry writer.
 
-Writes the single roast line (127 chars, one sentence, gate max 180)
+Writes the single roast line (125 chars, one sentence, gate max 180)
 to entry.txt inside the output directory.
 """
 
 import os
 
 ENTRY = (
-    "Our signup fixes a race condition with sleep(800), so 90 paying "
-    "users a week get locked out whenever Postgres answers in 801ms."
+    "Our feed loads 85,000 rows into memory to show ten, OOM-killing "
+    "six pods an hour to reimplement LIMIT 10 at enterprise scale."
 )
 
 
 def main() -> None:
-    # Gate: 1-180 chars of UTF-8 text; ENTRY is 127 chars, one sentence.
+    # Gate: 1-180 chars of UTF-8 text; ENTRY is 125 chars, one sentence.
     assert 1 <= len(ENTRY) <= 180
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
